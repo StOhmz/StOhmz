@@ -1,0 +1,212 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #8e9cd9 0%, #6f60b6 100%);
+    color: #23223a;
+}
+.container {
+    width: 900px;
+    max-width: 98vw;
+    margin: 40px auto;
+    background: #f5f6fa;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(60,60,120,.14);
+    padding: 24px 16px 32px 16px;
+}
+h1 {
+    text-align: center;
+    margin: 0;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+h2 {
+    text-align: center;
+    font-size: 1.2em;
+    color: #4c4580;
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+.subtitle {
+    font-size: 0.9em;
+    color: #8681be;
+}
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+    gap: 6px;
+}
+.tab {
+    background: #8574d0;
+    color: #fff;
+    border: none;
+    outline: none;
+    padding: 12px 28px;
+    border-radius: 12px 12px 0 0;
+    font-size: 1em;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: background .25s;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+}
+.tab.active, .tab:hover {
+    background: #6f60b6;
+    opacity: 1;
+}
+.card {
+    display: flex;
+    gap: 32px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 16px;
+    box-shadow: 0 2px 8px rgba(120,120,180,0.08);
+}
+.form-section {
+    flex: 1;
+    min-width: 320px;
+}
+.form-section h3 {
+    margin-top: 0;
+    color: #4c4580;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #8574d0;
+    padding-bottom: 4px;
+    font-size: 1.1em;
+}
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 1em;
+}
+input, select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border-radius: 6px;
+    border: 1px solid #dad4f2;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+.risk-factors {
+    margin-top: 16px;
+    font-size: 0.97em;
+}
+.risk-factors label {
+    display: inline-block;
+    margin-right: 14px;
+    margin-bottom: 8px;
+}
+.submit-btn {
+    width: 100%;
+    background: #8574d0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 0;
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background .24s;
+}
+.submit-btn:hover {
+    background: #6f60b6;
+}
+#result {
+    margin-top: 32px;
+    background: #f5f6fa;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 1.08em;
+    color: #2c2862;
+    box-shadow: 0 2px 8px rgba(120,120,180,0.05);
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 12px;
+    overflow-x: auto;
+    display: block;
+}
+table, th, td {
+    border: 1px solid #dad4f2;
+}
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    min-width: 80px;
+}
+th {
+    background-color: #eceaff;
+    color: #4c4580;
+}
+tr:nth-child(even) {
+    background-color: #f7f6fd;
+}
+ul {
+    padding-left: 22px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .container {
+        width: 100%;
+        padding: 12px 4vw 24px 4vw;
+    }
+    .card {
+        gap: 16px;
+        padding: 18px 4vw;
+    }
+    .form-section {
+        min-width: 220px;
+    }
+}
+@media (max-width: 700px) {
+    .container {
+        margin: 16px auto;
+        padding: 8px 2vw 12px 2vw;
+    }
+    .card {
+        flex-direction: column;
+        gap: 0px;
+        padding: 12px 2vw;
+    }
+    .form-section {
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 18px;
+    }
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+    .tab {
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 4px;
+        padding: 10px 6px;
+        width: 100%;
+        font-size: 0.98em;
+    }
+    table, th, td {
+        font-size: 0.95em;
+    }
+}
+@media (max-width: 500px) {
+    h1 {
+        font-size: 1.2em;
+    }
+    h2 {
+        font-size: 1em;
+    }
+    .card {
+        padding: 6px 0;
+    }
+    .submit-btn {
+        font-size: 1em;
+        padding: 10px 0;
+    }
+}

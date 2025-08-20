@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card">
+    <div class="form-section" style="flex:2;">
+        <h3>Analytics</h3>
+        <ul>
+            <li>Total Patients: <b>{{ stats.count }}</b></li>
+            <li>Average Age: <b>{{ stats.avg_age|round(1) }}</b></li>
+            <li>Average Systolic BP: <b>{{ stats.avg_sbp|round(1) }}</b> mmHg</li>
+            <li>Average Diastolic BP: <b>{{ stats.avg_dbp|round(1) }}</b> mmHg</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

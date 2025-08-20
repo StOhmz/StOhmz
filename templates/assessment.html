@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+{% block content %}
+<form class="card" method="POST">
+    <div class="form-section">
+        <h3>🧑‍⚕️ Patient Information</h3>
+        <label>Patient ID <input type="text" name="patient_id" required></label>
+        <label>Age <input type="number" name="age" min="1" required></label>
+        <label>Gender
+            <select name="gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </label>
+        <label>Weight (kg) <input type="number" name="weight" step="0.1" min="1"></label>
+        <label>Height (m) <input type="number" name="height" step="0.01" min="0.5"></label>
+    </div>
+    <div class="form-section">
+        <h3>Vital Signs & Risk Assessment</h3>
+        <label>Systolic BP (mmHg) <input type="number" name="sbp" required></label>
+        <label>Diastolic BP (mmHg) <input type="number" name="dbp" required></label>
+        <label>Heart Rate (bpm) <input type="number" name="hr"></label>
+        <div class="risk-factors">
+            <span>Cardiovascular Risk Factors:</span>
+            <label><input type="checkbox" name="diabetes"> Diabetes Mellitus</label>
+            <label><input type="checkbox" name="smoking"> Current Smoking</label>
+            <label><input type="checkbox" name="family_cvd"> Family History of CVD</label>
+            <label><input type="checkbox" name="target_organ"> Target Organ Damage</label>
+            <label><input type="checkbox" name="hyperlipidemia"> Hyperlipidemia</label>
+            <label><input type="checkbox" name="ckd"> Chronic Kidney Disease</label>
+        </div>
+        <button type="submit" class="submit-btn">
+            🔍 Analyze Patient & Generate Recommendations
+        </button>
+    </div>
+</form>
+{% if success %}
+<div id="result">
+    Patient assessment saved successfully!
+</div>
+{% endif %}
+{% endblock %}

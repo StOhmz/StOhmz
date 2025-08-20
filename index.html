@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDSS - Hypertension Management System | Ussher Hospital</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Clinical Decision Support System</h1>
+        <p><strong>Hypertension Management</strong> | Ussher Hospital, Accra</p>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('assessment')">Patient Assessment</button>
+            <button class="tab" onclick="showTab('results')">Clinical Decision</button>
+            <button class="tab" onclick="showTab('history')">Patient History</button>
+            <button class="tab" onclick="showTab('analytics')">Analytics</button>
+        </div>
+        <!-- Patient Assessment Tab -->
+        <div id="assessment" class="tab-content active">
+            <div class="dashboard">
+                <!-- Patient Information -->
+                <div class="card">
+                    <h3> Patient Information</h3>
+                    <form id="patientForm">
+                        <div class="form-group">
+                            <label for="patientId">Patient ID</label>
+                            <input type="text" id="patientId" placeholder="Enter patient ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="18" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" step="0.1" min="30" max="300" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (m)</label>
+                            <input type="number" id="height" step="0.01" min="1.0" max="2.5" required>
+                        </div>
+                    </form>
+                </div>
+                <!-- Vital Signs & Risk Factors -->
+                <div class="card">
+                    <h3>Vital Signs & Risk Assessment</h3>
+                    <div class="form-group">
+                        <label for="systolicBP">Systolic BP (mmHg)</label>
+                        <input type="number" id="systolicBP" min="60" max="300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="diastolicBP">Diastolic BP (mmHg)</label>
+                        <input type="number" id="diastolicBP" min="40" max="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="heartRate">Heart Rate (bpm)</label>
+                        <input type="number" id="heartRate" min="40" max="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cardiovascular Risk Factors</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="diabetes" value="diabetes">
+                                <label for="diabetes">Diabetes Mellitus</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="smoking" value="smoking">
+                                <label for="smoking">Current Smoking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="familyHistory" value="familyHistory">
+                                <label for="familyHistory">Family History of CVD</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="organDamage" value="organDamage">
+                                <label for="organDamage">Target Organ Damage</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hyperlipidemia" value="hyperlipidemia">
+                                <label for="hyperlipidemia">Hyperlipidemia</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="chronicKidney" value="chronicKidney">
+                                <label for="chronicKidney">Chronic Kidney Disease</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="processPatient()" style="width: 100%; margin-top: 20px;">
+                         Analyze Patient & Generate Recommendations
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Clinical Decision Tab -->
+        <div id="results" class="tab-content">
+            <div id="resultsPanel" class="results-panel">
+                <div class="card">
+                    <h3>Clinical Assessment Results</h3>
+                    <div id="assessmentResults"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Patient History Tab -->
+        <div id="history" class="tab-content">
+            <div class="card">
+                <h3>Patient History</h3>
+                <div class="patient-history" id="patientHistory">
+                    <p>No patient history available. Complete an assessment to start recording.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="card">
+                <h3>System Analytics</h3>
+                <div id="analyticsData">
+                    <div class="risk-assessment">
+                        <div class="risk-factor risk-low">
+                            <h4>Patients Assessed Today</h4>
+                            <div style="font-size: 2em; margin-top: 10px;" id="patientsToday">0</div>
+                        </div>
+                        <div class="risk-factor risk-moderate">
+                            <h4>High Risk Patients</h4>
+                            <div style="font-size: 2em; margin-top: 10px;" id="highRiskCount">0</div>
+                        </div>
+                        <div class="risk-factor risk-high">
+                            <h4>Critical Alerts</h4>
+                            <div style="font-size: 2em; margin-top: 10px;" id="criticalAlerts">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

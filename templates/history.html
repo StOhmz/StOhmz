@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card">
+    <div class="form-section" style="flex:2;">
+        <h3>Patient History</h3>
+        <table style="width:100%;font-size:0.97em;">
+            <thead><tr>
+                <th>Patient ID</th><th>Age</th><th>Gender</th><th>SBP</th><th>DBP</th><th>Date</th>
+            </tr></thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td>{{ p.patient_id }}</td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.gender }}</td>
+                    <td>{{ p.sbp }}</td>
+                    <td>{{ p.dbp }}</td>
+                    <td>{{ p.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

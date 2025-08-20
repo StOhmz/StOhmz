@@ -1,0 +1,180 @@
+.header {
+    text-align: center;
+    margin-top: 20px;
+}
+.container {
+    width: 900px;
+    max-width: 98vw;
+    margin: 40px auto;
+    background: #f5f6fa;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(60,60,120,.14);
+    padding: 24px 16px 32px 16px;
+}
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+    gap: 6px;
+}
+.tab {
+    background: #8574d0;
+    color: #fff;
+    border: none;
+    outline: none;
+    padding: 12px 28px;
+    border-radius: 12px 12px 0 0;
+    font-size: 1em;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: background .25s;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+}
+.tab.active, .tab:hover {
+    background: #6f60b6;
+    opacity: 1;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.dashboard {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 16px;
+    box-shadow: 0 2px 8px rgba(120,120,180,0.08);
+    flex: 1 1 340px;
+    min-width: 300px;
+    margin-bottom: 20px;
+}
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1em;
+}
+input, select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #dad4f2;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+}
+.checkbox-item label {
+    margin-left: 4px;
+    font-size: 0.97em;
+}
+.btn {
+    background: #8574d0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 0;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .24s;
+}
+.btn:hover {
+    background: #6f60b6;
+}
+.results-panel, .patient-history, #analyticsData {
+    margin-top: 18px;
+}
+.risk-assessment {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.risk-factor {
+    flex: 1 1 220px;
+    background: #eceaff;
+    border-radius: 9px;
+    padding: 16px;
+    text-align: center;
+}
+.risk-low { border-left: 5px solid #6ec46e; }
+.risk-moderate { border-left: 5px solid #e6b800; }
+.risk-high { border-left: 5px solid #e65c5c; }
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .container {
+        width: 100%;
+        padding: 12px 4vw 24px 4vw;
+    }
+    .dashboard {
+        gap: 16px;
+    }
+    .card {
+        min-width: 180px;
+        padding: 18px 4vw;
+    }
+}
+@media (max-width: 700px) {
+    .container {
+        margin: 16px auto;
+        padding: 8px 2vw 12px 2vw;
+    }
+    .dashboard {
+        flex-direction: column;
+        gap: 0px;
+    }
+    .card {
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 12px 2vw;
+    }
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+    .tab {
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 4px;
+        padding: 10px 6px;
+        width: 100%;
+        font-size: 0.98em;
+    }
+}
+@media (max-width: 500px) {
+    .header h1 {
+        font-size: 1.2em;
+    }
+    .header p {
+        font-size: 1em;
+    }
+    .card {
+        padding: 6px 0;
+    }
+    .btn {
+        font-size: 1em;
+        padding: 10px 0;
+    }
+}

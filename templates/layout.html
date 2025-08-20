@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinical Decision Support System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Clinical Decision Support System</h1>
+        <h2>Hypertension Management <span class="subtitle">| Ussher Hospital, Accra</span></h2>
+        <div class="tabs">
+            <a class="tab {% if request.path == '/assessment' %}active{% endif %}" href="{{ url_for('assessment') }}">Patient Assessment</a>
+            <a class="tab {% if request.path == '/decision' %}active{% endif %}" href="{{ url_for('decision') }}">Clinical Decision</a>
+            <a class="tab {% if request.path == '/history' %}active{% endif %}" href="{{ url_for('history') }}">Patient History</a>
+            <a class="tab {% if request.path == '/analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">Analytics</a>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
